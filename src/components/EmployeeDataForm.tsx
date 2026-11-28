@@ -448,6 +448,24 @@ export function EmployeeDataForm({
     formData.ifscCode.trim().length > 0 &&
     !/^[A-Z]{4}0[A-Z0-9]{6}$/.test(formData.ifscCode.trim());
 
+  const yearsGradePayVal = formData.yearsInCurrentGradePay.trim();
+  const showYearsGradePayError =
+    (touched.yearsInCurrentGradePay || Boolean(validationError)) &&
+    yearsGradePayVal.length > 0 &&
+    (!/^\d+$/.test(yearsGradePayVal) ||
+      Number(yearsGradePayVal) < 1 ||
+      Number(yearsGradePayVal) > 22);
+
+  const showBankNameError =
+    (touched.bankName || Boolean(validationError)) &&
+    formData.bankName.trim().length > 0 &&
+    !/^[A-Z0-9\s.,&\-/()]+$/.test(formData.bankName.trim());
+
+  const showBranchNameError =
+    (touched.branchName || Boolean(validationError)) &&
+    formData.branchName.trim().length > 0 &&
+    !/^[A-Z0-9\s.,&\-/()]+$/.test(formData.branchName.trim());
+
   const formatDateWithSlashes = (raw: string, previous: string) => {
     const isDeleting = raw.length < previous.length;
     const digits = raw.replace(/\D/g, '').slice(0, 8);
@@ -549,11 +567,29 @@ export function EmployeeDataForm({
             id="yearsInCurrentGradePay"
             label="वर्तमान ग्रेड पे में कार्यरत अवधि (वर्ष में)"
             value={formData.yearsInCurrentGradePay}
-            onChange={(v) => onChange('yearsInCurrentGradePay', v)}
-            placeholder="e.g. 5"
-            inputMode="decimal"
+            onChange={(v) => {
+              const digits = v.replace(/\D/g, '').replace(/^0+/, '');
+              if (digits === '') {
+                onChange('yearsInCurrentGradePay', '');
+                return;
+              }
+              const num = Number(digits);
+              if (num >= 1 && num <= 22) {
+                onChange('yearsInCurrentGradePay', String(num));
+              }
+            }}
+            onBlur={() => markTouched('yearsInCurrentGradePay')}
+            placeholder="1 to 22"
+            maxLength={2}
+            inputMode="numeric"
             mono
             required
+            error={
+              showYearsGradePayError
+                ? 'Only numbers from 1 to 22 are allowed.'
+                : null
+            }
+            hint="Only numbers from 1 to 22"
           />
         </div>
       </fieldset>
@@ -812,27 +848,41 @@ export function EmployeeDataForm({
         </legend>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <HindiTextField
+          <TextField
             id="bankName"
             label="बैंक का नाम (Bank Name)"
             value={formData.bankName}
-            onChange={(v) => onChange('bankName', v)}
-            placeholder="अंग्रेजी में लिखें और विकल्प चुनें (जैसे: State Bank of India)"
-            allowDigits
-            autoTransliterate
-            manualSelectOnly
+            onChange={(v) =>
+              onChange('bankName', v.toUpperCase().replace(/[^A-Z0-9\s.,&\-/()]/g, ''))
+            }
+            onBlur={() => markTouched('bankName')}
+            placeholder="e.g. STATE BANK OF INDIA"
+            uppercase
             required
+            error={
+              showBankNameError
+                ? 'Please enter Bank Name only in English (UPPERCASE).'
+                : null
+            }
+            hint="Only in English (UPPERCASE)"
           />
-          <HindiTextField
+          <TextField
             id="branchName"
             label="शाखा का नाम (Branch Name)"
             value={formData.branchName}
-            onChange={(v) => onChange('branchName', v)}
-            placeholder="अंग्रेजी में लिखें और विकल्प चुनें"
-            allowDigits
-            autoTransliterate
-            manualSelectOnly
+            onChange={(v) =>
+              onChange('branchName', v.toUpperCase().replace(/[^A-Z0-9\s.,&\-/()]/g, ''))
+            }
+            onBlur={() => markTouched('branchName')}
+            placeholder="e.g. MAIN BRANCH RAMPUR"
+            uppercase
             required
+            error={
+              showBranchNameError
+                ? 'Please enter Branch Name only in English (UPPERCASE).'
+                : null
+            }
+            hint="Only in English (UPPERCASE)"
           />
           <TextField
             id="accountNumber"

@@ -211,16 +211,12 @@ export default function App() {
       | 'nativeAssembly'
       | 'homeDistrict'
       | 'epicAssemblyName'
-      | 'bankName'
-      | 'branchName'
     > = [
       'employeeNameHi',
       'residenceAssembly',
       'nativeAssembly',
       'homeDistrict',
       'epicAssemblyName',
-      'bankName',
-      'branchName',
     ];
     let didTransliterate = false;
     for (const field of transliterateFields) {
@@ -271,8 +267,34 @@ export default function App() {
       return;
     }
 
+    submissionData.bankName = submissionData.bankName.trim().toUpperCase();
+    submissionData.branchName = submissionData.branchName.trim().toUpperCase();
+
+    if (!/^[A-Z0-9\s.,&\-/()]+$/.test(submissionData.bankName)) {
+      setValidationError('बैंक का नाम केवल अंग्रेजी (ENGLISH UPPERCASE) में ही दर्ज करें।');
+      return;
+    }
+
+    if (!/^[A-Z0-9\s.,&\-/()]+$/.test(submissionData.branchName)) {
+      setValidationError('शाखा का नाम केवल अंग्रेजी (ENGLISH UPPERCASE) में ही दर्ज करें।');
+      return;
+    }
+
     if (!/^\d{10}$/.test(submissionData.mobileNo.trim())) {
       setValidationError('Mobile number must be exactly 10 digits.');
+      return;
+    }
+
+    const yearsInGradePayRaw = submissionData.yearsInCurrentGradePay.trim();
+    const yearsInGradePayNum = Number(yearsInGradePayRaw);
+    if (
+      !/^\d+$/.test(yearsInGradePayRaw) ||
+      yearsInGradePayNum < 1 ||
+      yearsInGradePayNum > 22
+    ) {
+      setValidationError(
+        'वर्तमान ग्रेड पे में कार्यरत अवधि केवल 1 से 22 के बीच की संख्या (1 to 22) में दर्ज करें।'
+      );
       return;
     }
 
