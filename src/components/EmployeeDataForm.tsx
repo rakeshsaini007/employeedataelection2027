@@ -90,6 +90,7 @@ function TextField({
   maxLength,
   inputMode,
   uppercase = false,
+  englishOnly = false,
   listId,
   error,
   hint,
@@ -105,14 +106,16 @@ function TextField({
   maxLength?: number;
   inputMode?: 'text' | 'numeric' | 'tel' | 'decimal';
   uppercase?: boolean;
+  englishOnly?: boolean;
   listId?: string;
   error?: string | null;
   hint?: string;
 }) {
   const baseClass = mono ? monoInputClassName : inputClassName;
+  const withCaseClass = uppercase ? `${baseClass} uppercase` : baseClass;
   const fieldClass = error
-    ? `${baseClass} border-red-400 focus:border-red-600 focus:ring-red-600/15`
-    : baseClass;
+    ? `${withCaseClass} border-red-400 focus:border-red-600 focus:ring-red-600/15`
+    : withCaseClass;
 
   return (
     <div>
@@ -123,6 +126,8 @@ function TextField({
       <input
         id={id}
         type="text"
+        lang={englishOnly ? 'en' : undefined}
+        autoCapitalize={uppercase ? 'characters' : undefined}
         value={value}
         required={required}
         maxLength={maxLength}
@@ -131,6 +136,10 @@ function TextField({
         placeholder={placeholder}
         aria-invalid={Boolean(error)}
         onBlur={onBlur}
+        onCompositionEnd={(e) => {
+          const val = e.currentTarget.value;
+          onChange(uppercase ? val.toUpperCase() : val);
+        }}
         onChange={(e) => onChange(uppercase ? e.target.value.toUpperCase() : e.target.value)}
         className={fieldClass}
       />
@@ -456,15 +465,20 @@ export function EmployeeDataForm({
       Number(yearsGradePayVal) < 1 ||
       Number(yearsGradePayVal) > 22);
 
+  const [bankHindiWarning, setBankHindiWarning] = useState(false);
+  const [branchHindiWarning, setBranchHindiWarning] = useState(false);
+
   const showBankNameError =
-    (touched.bankName || Boolean(validationError)) &&
-    formData.bankName.trim().length > 0 &&
-    !/^[A-Z0-9\s.,&\-/()]+$/.test(formData.bankName.trim());
+    bankHindiWarning ||
+    (formData.bankName.trim().length > 0 &&
+      (!/^[A-Z0-9\s.,&\-/()]+$/.test(formData.bankName.trim()) ||
+        !/[A-Z]/.test(formData.bankName.trim())));
 
   const showBranchNameError =
-    (touched.branchName || Boolean(validationError)) &&
-    formData.branchName.trim().length > 0 &&
-    !/^[A-Z0-9\s.,&\-/()]+$/.test(formData.branchName.trim());
+    branchHindiWarning ||
+    (formData.branchName.trim().length > 0 &&
+      (!/^[A-Z0-9\s.,&\-/()]+$/.test(formData.branchName.trim()) ||
+        !/[A-Z]/.test(formData.branchName.trim())));
 
   const formatDateWithSlashes = (raw: string, previous: string) => {
     const isDeleting = raw.length < previous.length;
@@ -852,37 +866,43 @@ export function EmployeeDataForm({
             id="bankName"
             label="बैंक का नाम (Bank Name)"
             value={formData.bankName}
-            onChange={(v) =>
-              onChange('bankName', v.toUpperCase().replace(/[^A-Z0-9\s.,&\-/()]/g, ''))
-            }
+            onChange={(raw) => {
+              const sanitized = raw.toUpperCase().replace(/[^A-Z0-9\s.,&\-/()]/g, '');
+              setBankHindiWarning(sanitized !== raw.toUpperCase());
+              onChange('bankName', sanitized);
+            }}
             onBlur={() => markTouched('bankName')}
             placeholder="e.g. STATE BANK OF INDIA"
             uppercase
+            englishOnly
             required
             error={
               showBankNameError
-                ? 'Please enter Bank Name only in English (UPPERCASE).'
+                ? 'Hindi is not allowed. Enter Bank Name only in ENGLISH (UPPERCASE).'
                 : null
             }
-            hint="Only in English (UPPERCASE)"
+            hint="Only in English (UPPERCASE) — Hindi not allowed"
           />
           <TextField
             id="branchName"
             label="शाखा का नाम (Branch Name)"
             value={formData.branchName}
-            onChange={(v) =>
-              onChange('branchName', v.toUpperCase().replace(/[^A-Z0-9\s.,&\-/()]/g, ''))
-            }
+            onChange={(raw) => {
+              const sanitized = raw.toUpperCase().replace(/[^A-Z0-9\s.,&\-/()]/g, '');
+              setBranchHindiWarning(sanitized !== raw.toUpperCase());
+              onChange('branchName', sanitized);
+            }}
             onBlur={() => markTouched('branchName')}
             placeholder="e.g. MAIN BRANCH RAMPUR"
             uppercase
+            englishOnly
             required
             error={
               showBranchNameError
-                ? 'Please enter Branch Name only in English (UPPERCASE).'
+                ? 'Hindi is not allowed. Enter Branch Name only in ENGLISH (UPPERCASE).'
                 : null
             }
-            hint="Only in English (UPPERCASE)"
+            hint="Only in English (UPPERCASE) — Hindi not allowed"
           />
           <TextField
             id="accountNumber"

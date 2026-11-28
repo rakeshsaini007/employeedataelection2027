@@ -270,13 +270,19 @@ export default function App() {
     submissionData.bankName = submissionData.bankName.trim().toUpperCase();
     submissionData.branchName = submissionData.branchName.trim().toUpperCase();
 
-    if (!/^[A-Z0-9\s.,&\-/()]+$/.test(submissionData.bankName)) {
-      setValidationError('बैंक का नाम केवल अंग्रेजी (ENGLISH UPPERCASE) में ही दर्ज करें।');
+    if (
+      !/^[A-Z0-9\s.,&\-/()]+$/.test(submissionData.bankName) ||
+      !/[A-Z]/.test(submissionData.bankName)
+    ) {
+      setValidationError('बैंक का नाम केवल अंग्रेजी (ENGLISH UPPERCASE) में ही दर्ज करें। हिन्दी मान्य नहीं है।');
       return;
     }
 
-    if (!/^[A-Z0-9\s.,&\-/()]+$/.test(submissionData.branchName)) {
-      setValidationError('शाखा का नाम केवल अंग्रेजी (ENGLISH UPPERCASE) में ही दर्ज करें।');
+    if (
+      !/^[A-Z0-9\s.,&\-/()]+$/.test(submissionData.branchName) ||
+      !/[A-Z]/.test(submissionData.branchName)
+    ) {
+      setValidationError('शाखा का नाम केवल अंग्रेजी (ENGLISH UPPERCASE) में ही दर्ज करें। हिन्दी मान्य नहीं है।');
       return;
     }
 
