@@ -43,6 +43,7 @@ function SelectField({
   options,
   onChange,
   required = false,
+  allowCustomValue = true,
 }: {
   id: string;
   label: string;
@@ -50,9 +51,12 @@ function SelectField({
   options: string[];
   onChange: (val: string) => void;
   required?: boolean;
+  allowCustomValue?: boolean;
 }) {
   const normalizedOptions =
-    value && !options.includes(value) ? [value, ...options] : options;
+    allowCustomValue && value && !options.includes(value)
+      ? [value, ...options]
+      : options;
 
   return (
     <div>
@@ -705,18 +709,30 @@ export function EmployeeDataForm({
             mono
             required
           />
-          <SelectField
-            id="teacherCategory"
-            label="अध्यापक श्रेणी (Teacher Category)"
-            value={formData.teacherCategory}
-            options={[
-              'प्राथमिक शिक्षक-T2',
-              'जूनियर हाई स्कूल शिक्षक-T1',
+          {(() => {
+            const teacherCategoryOptions = [
+              'प्राथमिक शिक्षक-T1',
+              'जूनियर हाई स्कूल शिक्षक-T2',
               'अन्य',
-            ]}
-            onChange={(v) => onChange('teacherCategory', v)}
-            required
-          />
+            ];
+            const selectedTeacherCategory = teacherCategoryOptions.includes(
+              formData.teacherCategory
+            )
+              ? formData.teacherCategory
+              : '';
+
+            return (
+              <SelectField
+                id="teacherCategory"
+                label="अध्यापक किस श्रेणी में आता है। (प्राथमिक शिक्षक-T1, जूनियर हाई स्कूल शिक्षक-T2, हाई स्कूल शिक्षक-T3, इंटरमीडिएट शिक्षक-T4, डिग्री कॉलेज-T5, अन्य शिक्षक-T6)"
+                value={selectedTeacherCategory}
+                options={teacherCategoryOptions}
+                onChange={(v) => onChange('teacherCategory', v)}
+                allowCustomValue={false}
+                required
+              />
+            );
+          })()}
 
           <div className="md:col-span-2">
             <SelectField

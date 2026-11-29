@@ -188,6 +188,16 @@ export default function App() {
       return;
     }
 
+    const allowedTeacherCategories = [
+      'प्राथमिक शिक्षक-T1',
+      'जूनियर हाई स्कूल शिक्षक-T2',
+      'अन्य',
+    ];
+    if (!allowedTeacherCategories.includes(formData.teacherCategory.trim())) {
+      setValidationError('Please select a valid option for: अध्यापक श्रेणी');
+      return;
+    }
+
     const bloInfo = parseBloRemark(formData.remarks);
     if (bloInfo.isBlo) {
       if (!bloInfo.assemblyNo.trim()) {
