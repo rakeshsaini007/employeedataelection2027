@@ -195,6 +195,13 @@ export default function App() {
       return;
     }
 
+    if (!['Yes', 'No'].includes(formData.retirementDate.trim())) {
+      setValidationError(
+        'Please select "Yes" or "No" for: सेवानिवृत्ति का दिनांक (31.05.2027 तक और पूर्व)'
+      );
+      return;
+    }
+
     const allowedTeacherCategories = [
       'प्राथमिक शिक्षक-T1',
       'जूनियर हाई स्कूल शिक्षक-T2',

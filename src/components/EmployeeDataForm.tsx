@@ -496,28 +496,6 @@ export function EmployeeDataForm({
       (!/^[A-Z0-9\s.,&\-/()]+$/.test(formData.branchName.trim()) ||
         !/[A-Z]/.test(formData.branchName.trim())));
 
-  const formatDateWithSlashes = (raw: string, previous: string) => {
-    const isDeleting = raw.length < previous.length;
-    const digits = raw.replace(/\D/g, '').slice(0, 8);
-
-    if (digits.length === 0) return '';
-    if (digits.length < 2) return digits;
-    if (digits.length === 2) {
-      if (isDeleting && !raw.endsWith('/')) return digits;
-      return `${digits}/`;
-    }
-    if (digits.length < 4) {
-      return `${digits.slice(0, 2)}/${digits.slice(2)}`;
-    }
-    if (digits.length === 4) {
-      if (isDeleting && !raw.endsWith('/')) {
-        return `${digits.slice(0, 2)}/${digits.slice(2)}`;
-      }
-      return `${digits.slice(0, 2)}/${digits.slice(2)}/`;
-    }
-    return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
-  };
-
   return (
     <form
       id="employee-data-form"
@@ -728,17 +706,17 @@ export function EmployeeDataForm({
             manualSelectOnly
             required
           />
-          <TextField
+          <SelectField
             id="retirementDate"
             label="सेवानिवृत्ति का दिनांक (31.05.2027 तक और पूर्व)"
-            value={formData.retirementDate}
-            onChange={(v) =>
-              onChange('retirementDate', formatDateWithSlashes(v, formData.retirementDate))
+            value={
+              formData.retirementDate === 'Yes' || formData.retirementDate === 'No'
+                ? formData.retirementDate
+                : ''
             }
-            placeholder="DD/MM/YYYY"
-            maxLength={10}
-            inputMode="numeric"
-            mono
+            options={['Yes', 'No']}
+            onChange={(v) => onChange('retirementDate', v)}
+            allowCustomValue={false}
             required
           />
           {(() => {
