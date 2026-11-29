@@ -91,6 +91,7 @@ function TextField({
   placeholder,
   mono = false,
   required = false,
+  readOnly = false,
   maxLength,
   inputMode,
   uppercase = false,
@@ -107,6 +108,7 @@ function TextField({
   placeholder?: string;
   mono?: boolean;
   required?: boolean;
+  readOnly?: boolean;
   maxLength?: number;
   inputMode?: 'text' | 'numeric' | 'tel' | 'decimal';
   uppercase?: boolean;
@@ -117,9 +119,12 @@ function TextField({
 }) {
   const baseClass = mono ? monoInputClassName : inputClassName;
   const withCaseClass = uppercase ? `${baseClass} uppercase` : baseClass;
-  const fieldClass = error
-    ? `${withCaseClass} border-red-400 focus:border-red-600 focus:ring-red-600/15`
+  const withReadOnlyClass = readOnly
+    ? `${withCaseClass} bg-slate-100 text-slate-600 cursor-not-allowed focus:border-slate-300 focus:ring-0`
     : withCaseClass;
+  const fieldClass = error
+    ? `${withReadOnlyClass} border-red-400 focus:border-red-600 focus:ring-red-600/15`
+    : withReadOnlyClass;
 
   return (
     <div>
@@ -134,6 +139,9 @@ function TextField({
         autoCapitalize={uppercase ? 'characters' : undefined}
         value={value}
         required={required}
+        readOnly={readOnly}
+        disabled={readOnly}
+        aria-readonly={readOnly || undefined}
         maxLength={maxLength}
         inputMode={inputMode}
         list={listId}
@@ -141,10 +149,14 @@ function TextField({
         aria-invalid={Boolean(error)}
         onBlur={onBlur}
         onCompositionEnd={(e) => {
+          if (readOnly) return;
           const val = e.currentTarget.value;
           onChange(uppercase ? val.toUpperCase() : val);
         }}
-        onChange={(e) => onChange(uppercase ? e.target.value.toUpperCase() : e.target.value)}
+        onChange={(e) => {
+          if (readOnly) return;
+          onChange(uppercase ? e.target.value.toUpperCase() : e.target.value);
+        }}
         className={fieldClass}
       />
       {error ? (
@@ -525,6 +537,26 @@ export function EmployeeDataForm({
         </legend>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <TextField
+            id="employeeSerialNo"
+            label="कार्मिक क्रम संख्या"
+            value={formData.employeeSerialNo}
+            onChange={() => {}}
+            placeholder="—"
+            mono
+            readOnly
+            hint="Not editable (Sheet-assigned)"
+          />
+          <TextField
+            id="ehrmsCode"
+            label="कर्मचारी का EHRMS कोड"
+            value={formData.ehrmsCode}
+            onChange={() => {}}
+            placeholder="—"
+            mono
+            readOnly
+            hint="Not editable"
+          />
           <HindiTextField
             id="employeeNameHi"
             label="कर्मचारी का नाम (हिन्दी में)"

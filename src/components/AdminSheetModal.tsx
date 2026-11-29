@@ -164,6 +164,7 @@ export function AdminSheetModal({
       if (!q) return true;
       const emp = item.employee;
       return (
+        (emp.employeeSerialNo || '').toLowerCase().includes(q) ||
         emp.ehrmsCode.toLowerCase().includes(q) ||
         emp.employeeNameEn.toLowerCase().includes(q) ||
         emp.employeeNameHi.toLowerCase().includes(q) ||
@@ -468,6 +469,7 @@ export function AdminSheetModal({
                   <thead className="bg-slate-100 text-slate-700 sticky top-0 z-10 border-b border-slate-200">
                     <tr>
                       <th className="py-2.5 px-3 font-semibold whitespace-nowrap">Row</th>
+                      <th className="py-2.5 px-3 font-semibold whitespace-nowrap">कार्मिक क्रम संख्या</th>
                       <th className="py-2.5 px-3 font-semibold whitespace-nowrap">EHRMS</th>
                       <th className="py-2.5 px-3 font-semibold whitespace-nowrap">Name (EN)</th>
                       <th className="py-2.5 px-3 font-semibold whitespace-nowrap">नाम (हिन्दी)</th>
@@ -495,6 +497,9 @@ export function AdminSheetModal({
                         >
                           <td className="py-2.5 px-3 font-mono tabular-nums text-slate-500 whitespace-nowrap">
                             {item.rowNumber}
+                          </td>
+                          <td className="py-2.5 px-3 font-mono tabular-nums text-slate-700 whitespace-nowrap">
+                            {emp.employeeSerialNo || '—'}
                           </td>
                           <td className="py-2.5 px-3 font-mono tabular-nums font-semibold text-blue-800 whitespace-nowrap">
                             {onSelectEhrms ? (

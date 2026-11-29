@@ -1,5 +1,6 @@
 export interface EmployeeRecord {
-  ehrmsCode: string;              // Col A
+  employeeSerialNo: string;       // Col A: कार्मिक क्रम संख्या (Not editable)
+  ehrmsCode: string;              // Col B
   employeeNameEn: string;         // Col B
   employeeNameHi: string;         // Col C
   designation: string;            // Col D
@@ -81,6 +82,7 @@ export interface AdminSheetResponse {
 }
 
 export const EMPTY_EMPLOYEE_RECORD: EmployeeRecord = {
+  employeeSerialNo: '',
   ehrmsCode: '',
   employeeNameEn: '',
   employeeNameHi: '',

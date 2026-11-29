@@ -12,6 +12,7 @@ export function EmployeeIdentityCard({
   hasExistingData,
 }: EmployeeIdentityCardProps) {
   const details = [
+    { label: 'कार्मिक क्रम संख्या', value: employee.employeeSerialNo || '—', mono: true },
     { label: 'EHRMS Code (कोड)', value: employee.ehrmsCode, mono: true },
     { label: 'Employee Name (English)', value: employee.employeeNameEn || '—', mono: false },
     { label: 'कर्मचारी का नाम (हिन्दी)', value: employee.employeeNameHi || '—', mono: false },

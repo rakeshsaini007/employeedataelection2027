@@ -98,9 +98,13 @@ export default function App() {
         return;
       }
 
-      setEmployee(res.employee);
-      setFormData(res.employee);
-      setFetchedEhrms(res.employee.ehrmsCode);
+      const normalizedEmployee: EmployeeRecord = {
+        ...EMPTY_EMPLOYEE_RECORD,
+        ...res.employee,
+      };
+      setEmployee(normalizedEmployee);
+      setFormData(normalizedEmployee);
+      setFetchedEhrms(normalizedEmployee.ehrmsCode);
       setRowNumber(res.rowNumber ?? null);
       setHasExistingData(Boolean(res.hasExistingData));
     } catch (err) {
@@ -147,6 +151,9 @@ export default function App() {
   };
 
   const handleFieldChange = (field: keyof EmployeeRecord, value: string) => {
+    if (field === 'employeeSerialNo' || field === 'ehrmsCode') {
+      return;
+    }
     setFormData((prev) => ({
       ...prev,
       [field]: value,
@@ -352,7 +359,10 @@ export default function App() {
       }
 
       const mode = res.mode === 'updated' ? 'updated' : 'saved';
-      const savedEmp = res.employee;
+      const savedEmp: EmployeeRecord = {
+        ...EMPTY_EMPLOYEE_RECORD,
+        ...res.employee,
+      };
 
       setEmployee(savedEmp);
       setFormData(savedEmp);

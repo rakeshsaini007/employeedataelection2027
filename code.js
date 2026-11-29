@@ -35,56 +35,60 @@ function getAdminPasscode_() {
 }
 
 /**
- * Exact 42-column mapping (A = 0 through AP = 41) matching "EmployeeData" sheet.
+ * Exact 43-column mapping (A = 0 through AQ = 42) matching "EmployeeData" sheet
+ * with "कार्मिक क्रम संख्या" before "कर्मचारी का EHRMS कोड".
  */
 var COLUMNS = [
-  'ehrmsCode',              // A (0): कर्मचारी का EHRMS कोड
-  'employeeNameEn',         // B (1): EMPLOYEE NAME
-  'employeeNameHi',         // C (2): कर्मचारी का नाम (हिन्दी में)
-  'designation',            // D (3): पदनाम
-  'workplaceName',          // E (4): कार्यरत स्थल का नाम
-  'nyayPanchayat',          // F (5): न्याय पंचायत
-  'mobileNo',               // G (6): मोबाईल नं०
-  'gender',                 // H (7): लिंग (पुरूष / महिला / तृतीय लिंग)
-  'employeeType',           // I (8): कर्मचारी का प्रकार (P-स्थाई, T-अस्थाई, C-संविदा)
-  'gazetted',               // J (9): राजपत्रित (हाँ / नहीं)
-  'category',               // K (10): श्रेणी (I, II, III या IV)
-  'payBand6th',             // L (11): वर्तमान पे बैंड (छठा वेतन आयोग)
-  'gradePay6th',            // M (12): वर्तमान ग्रेड पे (छठा वेतन आयोग)
-  'payScale6th',            // N (13): पे स्केल (छठा वेतन आयोग)
-  'postGradePay6th',        // O (14): पद का ग्रेड पे (छठा वेतन आयोग)
-  'totalServiceYears',      // P (15): कुल सेवा अवधि (वर्ष में)
-  'basicPay6th',            // Q (16): मूल वेतन (छठा वेतन आयोग)
-  'currentGradePay',        // R (17): वर्तमान ग्रेड पे
-  'yearsInCurrentGradePay', // S (18): वर्तमान ग्रेड पे में कितने समय से कार्यरत (वर्ष में)
-  'level7th',               // T (19): लेवल नंबर (सातवाँ वेतन आयोग)
-  'index7th',               // U (20): इंडेक्स नंबर (सातवाँ वेतन आयोग)
-  'basicPay7th',            // V (21): मूल वेतन (सातवाँ वेतन आयोग)
-  'workAssembly',           // W (22): विधान सभा क्षेत्र का नाम जहाँ वह वर्तमान में कार्यरत हैं
-  'residenceAssembly',      // X (23): विधान सभा क्षेत्र का नाम जहाँ वह वर्तमान में निवास करता है
-  'nativeAssembly',         // Y (24): विधान सभा क्षेत्र का नाम जहाँ का मूल निवासी है
-  'homeDistrict',           // Z (25): गृह जनपद का नाम
-  'retirementDate',         // AA (26): सेवानिवृत्ति का दिनांक (31.05.2027 तक और पूर्व)
-  'teacherCategory',        // AB (27): अध्यापक किस श्रेणी में आता है
-  'threeYearsInDistrict',   // AC (28): क्या पिछले 04 वर्षों में 03 वर्ष या अधिक समय से इस जनपद में कार्यरत है?
-  'remarks',                // AD (29): अभ्युक्ति (गर्भवती महिला, दिव्यांग, बी०एल०ओ०, आदि)
-  'epicNumber',             // AE (30): EPIC (वोटर कार्ड नंबर)
-  'epicAssemblyNo',         // AF (31): EPIC विधान सभा क्षेत्र संख्या
-  'epicAssemblyName',       // AG (32): EPIC विधान सभा क्षेत्र का नाम
-  'boothNumber',            // AH (33): बूथ संख्या
-  'voterSerialNo',          // AI (34): मतदाता क्रमांक
-  'epicFromPostingDistrict',// AJ (35): यदि EPIC वर्तमान तैनाती जनपद से निर्गत (हाँ / नहीं)
-  'bankName',               // AK (36): बैंक का नाम
-  'branchName',             // AL (37): शाखा का नाम
-  'accountNumber',          // AM (38): खाता संख्या
-  'ifscCode',               // AN (39): IFSC
-  'bankAccountHolderName',  // AO (40): Name (As per Bank Passbook in English)
-  'timestamp'               // AP (41): Timestamp
+  'employeeSerialNo',       // A (0): कार्मिक क्रम संख्या (Not editable)
+  'ehrmsCode',              // B (1): कर्मचारी का EHRMS कोड
+  'employeeNameEn',         // C (2): EMPLOYEE NAME
+  'employeeNameHi',         // D (3): कर्मचारी का नाम (हिन्दी में)
+  'designation',            // E (4): पदनाम
+  'workplaceName',          // F (5): कार्यरत स्थल का नाम
+  'nyayPanchayat',          // G (6): न्याय पंचायत
+  'mobileNo',               // H (7): मोबाईल नं०
+  'gender',                 // I (8): लिंग (पुरूष / महिला / तृतीय लिंग)
+  'employeeType',           // J (9): कर्मचारी का प्रकार (P-स्थाई, T-अस्थाई, C-संविदा)
+  'gazetted',               // K (10): राजपत्रित (हाँ / नहीं)
+  'category',               // L (11): श्रेणी (I, II, III या IV)
+  'payBand6th',             // M (12): वर्तमान पे बैंड (छठा वेतन आयोग)
+  'gradePay6th',            // N (13): वर्तमान ग्रेड पे (छठा वेतन आयोग)
+  'payScale6th',            // O (14): पे स्केल (छठा वेतन आयोग)
+  'postGradePay6th',        // P (15): पद का ग्रेड पे (छठा वेतन आयोग)
+  'totalServiceYears',      // Q (16): कुल सेवा अवधि (वर्ष में)
+  'basicPay6th',            // R (17): मूल वेतन (छठा वेतन आयोग)
+  'currentGradePay',        // S (18): वर्तमान ग्रेड पे
+  'yearsInCurrentGradePay', // T (19): वर्तमान ग्रेड पे में कितने समय से कार्यरत (वर्ष में)
+  'level7th',               // U (20): लेवल नंबर (सातवाँ वेतन आयोग)
+  'index7th',               // V (21): इंडेक्स नंबर (सातवाँ वेतन आयोग)
+  'basicPay7th',            // W (22): मूल वेतन (सातवाँ वेतन आयोग)
+  'workAssembly',           // X (23): विधान सभा क्षेत्र का नाम जहाँ वह वर्तमान में कार्यरत हैं
+  'residenceAssembly',      // Y (24): विधान सभा क्षेत्र का नाम जहाँ वह वर्तमान में निवास करता है
+  'nativeAssembly',         // Z (25): विधान सभा क्षेत्र का नाम जहाँ का मूल निवासी है
+  'homeDistrict',           // AA (26): गृह जनपद का नाम
+  'retirementDate',         // AB (27): सेवानिवृत्ति का दिनांक (31.05.2027 तक और पूर्व)
+  'teacherCategory',        // AC (28): अध्यापक किस श्रेणी में आता है
+  'threeYearsInDistrict',   // AD (29): क्या पिछले 04 वर्षों में 03 वर्ष या अधिक समय से इस जनपद में कार्यरत है?
+  'remarks',                // AE (30): अभ्युक्ति (गर्भवती महिला, दिव्यांग, बी०एल०ओ०, आदि)
+  'epicNumber',             // AF (31): EPIC (वोटर कार्ड नंबर)
+  'epicAssemblyNo',         // AG (32): EPIC विधान सभा क्षेत्र संख्या
+  'epicAssemblyName',       // AH (33): EPIC विधान सभा क्षेत्र का नाम
+  'boothNumber',            // AI (34): बूथ संख्या
+  'voterSerialNo',          // AJ (35): मतदाता क्रमांक
+  'epicFromPostingDistrict',// AK (36): यदि EPIC वर्तमान तैनाती जनपद से निर्गत (हाँ / नहीं)
+  'bankName',               // AL (37): बैंक का नाम
+  'branchName',             // AM (38): शाखा का नाम
+  'accountNumber',          // AN (39): खाता संख्या
+  'ifscCode',               // AO (40): IFSC
+  'bankAccountHolderName',  // AP (41): Name (As per Bank Passbook in English)
+  'timestamp'               // AQ (42): Timestamp
 ];
+
+var LEGACY_COLUMNS = COLUMNS.slice(1);
 
 /**
  * Columns whose presence indicates the user has already submitted data in the sheet
- * (beyond pre-filled master columns A-F, H-K, R).
+ * (beyond pre-filled master columns).
  */
 var SUBMISSION_INDICATOR_KEYS = [
   'timestamp',
@@ -104,17 +108,18 @@ var SUBMISSION_INDICATOR_KEYS = [
 /**
  * Columns stored as explicit text format ('@') so leading zeros are preserved.
  */
-var TEXT_COLUMNS = {
-  0: true,   // ehrmsCode
-  6: true,   // mobileNo
-  26: true,  // retirementDate
-  30: true,  // epicNumber
-  31: true,  // epicAssemblyNo
-  33: true,  // boothNumber
-  34: true,  // voterSerialNo
-  38: true,  // accountNumber
-  39: true   // ifscCode
-};
+var TEXT_COLUMN_KEYS = [
+  'employeeSerialNo',
+  'ehrmsCode',
+  'mobileNo',
+  'retirementDate',
+  'epicNumber',
+  'epicAssemblyNo',
+  'boothNumber',
+  'voterSerialNo',
+  'accountNumber',
+  'ifscCode'
+];
 
 function getEmployeeSheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -125,6 +130,27 @@ function getEmployeeSheet_() {
   return sheet;
 }
 
+function getSheetColumnLayout_(sheet) {
+  var lastCol = sheet.getLastColumn();
+  if (lastCol >= 1) {
+    var firstHeader = normalizeCell_(sheet.getRange(1, 1).getValue()).toLowerCase();
+    if (firstHeader.indexOf('ehrms') !== -1) {
+      return {
+        columns: LEGACY_COLUMNS,
+        hasSerialCol: false,
+        ehrmsIdx: 0,
+        mobileIdx: LEGACY_COLUMNS.indexOf('mobileNo')
+      };
+    }
+  }
+  return {
+    columns: COLUMNS,
+    hasSerialCol: true,
+    ehrmsIdx: 1,
+    mobileIdx: COLUMNS.indexOf('mobileNo')
+  };
+}
+
 function normalizeCell_(val) {
   if (val === null || val === undefined) return '';
   if (val instanceof Date) {
@@ -133,10 +159,13 @@ function normalizeCell_(val) {
   return String(val).trim();
 }
 
-function rowToObject_(row) {
-  var obj = {};
-  for (var i = 0; i < COLUMNS.length; i++) {
-    obj[COLUMNS[i]] = normalizeCell_(row[i]);
+function rowToObject_(row, layout) {
+  var cols = layout ? layout.columns : COLUMNS;
+  var obj = {
+    employeeSerialNo: ''
+  };
+  for (var i = 0; i < cols.length; i++) {
+    obj[cols[i]] = normalizeCell_(row[i]);
   }
   return obj;
 }
@@ -213,14 +242,16 @@ function syncStatusSheet_(throwIfMissing) {
     return { updated: 0, complete: 0, pending: 0, skipped: true };
   }
 
-  // Build set of EHRMS codes in "EmployeeData" that have a non-empty mobile number (Column G / index 6)
+  // Build set of EHRMS codes in "EmployeeData" that have a non-empty mobile number
+  var empLayout = getSheetColumnLayout_(employeeSheet);
   var employeeEhrmsMap = {};
-  var mobileColIdx = COLUMNS.indexOf('mobileNo');
+  var mobileColIdx = empLayout.mobileIdx;
+  var empEhrmsColIdx = empLayout.ehrmsIdx;
   var empLastRow = employeeSheet.getLastRow();
   if (empLastRow >= 2) {
     var empRows = employeeSheet.getRange(2, 1, empLastRow - 1, mobileColIdx + 1).getValues();
     for (var i = 0; i < empRows.length; i++) {
-      var code = normalizeCell_(empRows[i][0]).toUpperCase();
+      var code = normalizeCell_(empRows[i][empEhrmsColIdx]).toUpperCase();
       var mobile = normalizeCell_(empRows[i][mobileColIdx]);
       if (code && mobile !== '') {
         employeeEhrmsMap[code] = true;
@@ -337,10 +368,11 @@ function doGet(e) {
       var totalLastRow = sheet.getLastRow();
       var allRows = [];
 
+      var listLayout = getSheetColumnLayout_(sheet);
       if (totalLastRow >= 2) {
-        var rawGrid = sheet.getRange(2, 1, totalLastRow - 1, COLUMNS.length).getValues();
+        var rawGrid = sheet.getRange(2, 1, totalLastRow - 1, listLayout.columns.length).getValues();
         for (var idx = 0; idx < rawGrid.length; idx++) {
-          var empObj = rowToObject_(rawGrid[idx]);
+          var empObj = rowToObject_(rawGrid[idx], listLayout);
           if (empObj.ehrmsCode) {
             allRows.push({
               rowNumber: idx + 2,
@@ -398,13 +430,14 @@ function doGet(e) {
       });
     }
 
-    var data = sheet.getRange(2, 1, lastRow - 1, COLUMNS.length).getValues();
+    var lookupLayout = getSheetColumnLayout_(sheet);
+    var data = sheet.getRange(2, 1, lastRow - 1, lookupLayout.columns.length).getValues();
     var targetNormalized = ehrms.toUpperCase();
 
     for (var r = 0; r < data.length; r++) {
-      var cellEhrms = normalizeCell_(data[r][0]).toUpperCase();
+      var cellEhrms = normalizeCell_(data[r][lookupLayout.ehrmsIdx]).toUpperCase();
       if (cellEhrms === targetNormalized) {
-        var employee = rowToObject_(data[r]);
+        var employee = rowToObject_(data[r], lookupLayout);
         return jsonResponse_({
           success: true,
           found: true,
@@ -459,7 +492,8 @@ function doPost(e) {
       });
     }
 
-    var ehrmsRange = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+    var postLayout = getSheetColumnLayout_(sheet);
+    var ehrmsRange = sheet.getRange(2, postLayout.ehrmsIdx + 1, lastRow - 1, 1).getValues();
     var targetRowNumber = -1;
     var targetNormalized = ehrms.toUpperCase();
 
@@ -477,9 +511,9 @@ function doPost(e) {
       });
     }
 
-    var rowRange = sheet.getRange(targetRowNumber, 1, 1, COLUMNS.length);
+    var rowRange = sheet.getRange(targetRowNumber, 1, 1, postLayout.columns.length);
     var existingValues = rowRange.getValues()[0];
-    var existingObj = rowToObject_(existingValues);
+    var existingObj = rowToObject_(existingValues, postLayout);
     var wasAlreadySubmitted = hasSubmittedData_(existingObj);
 
     var nowFormatted = Utilities.formatDate(
@@ -489,11 +523,11 @@ function doPost(e) {
     );
 
     var updatedRow = [];
-    for (var c = 0; c < COLUMNS.length; c++) {
-      var key = COLUMNS[c];
-      if (c === 0) {
-        // Always preserve exact EHRMS code in Column A
-        updatedRow.push(existingValues[0]);
+    for (var c = 0; c < postLayout.columns.length; c++) {
+      var key = postLayout.columns[c];
+      if (key === 'employeeSerialNo' || key === 'ehrmsCode') {
+        // Always preserve exact कार्मिक क्रम संख्या and EHRMS code from sheet (not editable)
+        updatedRow.push(existingValues[c]);
       } else if (key === 'timestamp') {
         updatedRow.push(nowFormatted);
       } else if (Object.prototype.hasOwnProperty.call(input, key)) {
@@ -504,10 +538,11 @@ function doPost(e) {
       }
     }
 
-    // Preserve leading zeros for text-sensitive columns (Mobile, Account No, Booth, EPIC, etc.)
-    for (var colIdx in TEXT_COLUMNS) {
-      if (Object.prototype.hasOwnProperty.call(TEXT_COLUMNS, colIdx)) {
-        sheet.getRange(targetRowNumber, Number(colIdx) + 1).setNumberFormat('@');
+    // Preserve leading zeros for text-sensitive columns (Serial No, EHRMS, Mobile, Account No, Booth, EPIC, etc.)
+    for (var t = 0; t < TEXT_COLUMN_KEYS.length; t++) {
+      var textColIdx = postLayout.columns.indexOf(TEXT_COLUMN_KEYS[t]);
+      if (textColIdx !== -1) {
+        sheet.getRange(targetRowNumber, textColIdx + 1).setNumberFormat('@');
       }
     }
 
@@ -515,7 +550,7 @@ function doPost(e) {
     SpreadsheetApp.flush();
     syncStatusSheet_(false);
 
-    var savedObj = rowToObject_(updatedRow);
+    var savedObj = rowToObject_(updatedRow, postLayout);
 
     return jsonResponse_({
       success: true,
