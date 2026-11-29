@@ -198,6 +198,7 @@ export default function App() {
     const allowedTeacherCategories = [
       'प्राथमिक शिक्षक-T1',
       'जूनियर हाई स्कूल शिक्षक-T2',
+      '6-शिक्षा मित्र/अनुदेशक',
       'अन्य',
     ];
     if (!allowedTeacherCategories.includes(formData.teacherCategory.trim())) {
